@@ -4,6 +4,7 @@ import { addRule, showConfig } from "./cli/commands/config.ts";
 import { runInit } from "./cli/commands/init.ts";
 import { runLoop } from "./cli/commands/run.ts";
 import { runTask } from "./cli/commands/task.ts";
+import { initTelegram, runTelegram } from "./cli/commands/telegram.ts";
 import { flushAllProgressWrites } from "./config/writer.ts";
 import { logError } from "./ui/logger.ts";
 
@@ -15,6 +16,9 @@ async function main(): Promise<void> {
 			initMode,
 			showConfig: showConfigMode,
 			addRule: rule,
+			telegramMode,
+			telegramInit,
+			telegramToken,
 		} = parseArgs(process.argv);
 
 		// Handle --init
@@ -32,6 +36,18 @@ async function main(): Promise<void> {
 		// Handle --add-rule
 		if (rule) {
 			await addRule(rule);
+			return;
+		}
+
+		// Handle --telegram-init
+		if (telegramInit) {
+			await initTelegram();
+			return;
+		}
+
+		// Handle --telegram
+		if (telegramMode) {
+			await runTelegram(telegramToken);
 			return;
 		}
 

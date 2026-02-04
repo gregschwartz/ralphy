@@ -20,6 +20,24 @@ export const NotificationsSchema = z.object({
 });
 
 /**
+ * Telegram bot schema for task submission via Telegram
+ */
+export const TelegramSchema = z.object({
+	/** Telegram Bot API token (from @BotFather) */
+	bot_token: z.string().default(""),
+	/** Allowed chat IDs (empty = allow all) */
+	allowed_chat_ids: z
+		.array(z.number())
+		.nullable()
+		.transform((v) => v ?? [])
+		.default([]),
+	/** Path to code directory (defaults to ~/code) */
+	code_dir: z.string().default(""),
+	/** GitHub username for repo operations */
+	github_username: z.string().default(""),
+});
+
+/**
  * Commands schema
  */
 export const CommandsSchema = z.object({
@@ -52,6 +70,7 @@ export const RalphyConfigSchema = z.object({
 		.default([]),
 	boundaries: BoundariesSchema.default({}),
 	notifications: NotificationsSchema.default({}),
+	telegram: TelegramSchema.default({}),
 });
 
 /**

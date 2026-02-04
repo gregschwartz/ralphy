@@ -57,6 +57,9 @@ export function createProgram(): Command {
 		.option("--sonnet", "Shortcut for --claude --model sonnet")
 		.option("--no-merge", "Skip automatic branch merging after parallel execution")
 		.option("-v, --verbose", "Verbose output")
+		.option("--telegram", "Start the Telegram task bot")
+		.option("--telegram-init", "Initialize Telegram bot configuration")
+		.option("--telegram-token <token>", "Override Telegram bot token")
 		.allowUnknownOption();
 
 	return program;
@@ -71,6 +74,9 @@ export function parseArgs(args: string[]): {
 	initMode: boolean;
 	showConfig: boolean;
 	addRule: string | undefined;
+	telegramMode: boolean;
+	telegramInit: boolean;
+	telegramToken: string | undefined;
 } {
 	// Find the -- separator and extract engine-specific arguments
 	const separatorIndex = args.indexOf("--");
@@ -168,6 +174,9 @@ export function parseArgs(args: string[]): {
 		initMode: opts.init || false,
 		showConfig: opts.config || false,
 		addRule: opts.addRule,
+		telegramMode: opts.telegram || false,
+		telegramInit: opts.telegramInit || false,
+		telegramToken: opts.telegramToken,
 	};
 }
 
